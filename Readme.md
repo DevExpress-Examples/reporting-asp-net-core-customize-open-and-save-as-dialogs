@@ -4,15 +4,15 @@
 [![](https://img.shields.io/badge/📖_How_to_use_DevExpress_Examples-e9f6fc?style=flat-square)](https://docs.devexpress.com/GeneralInformation/403183)
 [![](https://img.shields.io/badge/💬_Leave_Feedback-feecdd?style=flat-square)](#does-this-example-address-your-development-requirementsobjectives)
 <!-- default badges end -->
-# ASP.NET Core Reports - Customize the Save As and Open Dialogs in the Web Report Designer
+# ASP.NET Core Reporting - Customize the Save As and Open Dialogs in the Web Report Designer
 
-This example customizes the Web Report Designer's **Save As** and **Open** dialogs to organize reports into categories. Users can save reports in existing or new categories and search for reports in a grouped list.
+This example customizes the Web Report Designer's **Save As** and **Open** dialogs to organize reports into categories. Users can save reports to existing/new categories and search for reports within a grouped list.
 
-## Customized Dialogs
+## Customized Dialog
 
 ### Save As
 
-Open the Report Designer menu and select **Save As**. Enter a report name and select a category from the drop-down list, or enter a new category name. Select **none** to save the report without a category. To overwrite an existing report, click the report row to fill in the report name and category and save the report.
+Open the Report Designer menu and select **Save As**. Enter a report name and select a category from the drop-down list or enter a new category name. Select **none** to save the report without a category. To overwrite an existing report, click the report row to fill in the report name and category and save the report.
 
 ![Custom Save As Dialog](images/save-as-dialog.png)
 
@@ -34,14 +34,14 @@ Register the custom [`ReportStorageWebExtension`](https://docs.devexpress.com/Xt
 builder.Services.AddScoped<ReportStorageWebExtension, CustomReportStorageWebExtension>();
 ```
 
-[CustomReportStorageWebExtension.cs](AspNetCoreReportingDialogCustomization/Services/CustomReportStorageWebExtension.cs) implements the storage operations:
+[CustomReportStorageWebExtension.cs](AspNetCoreReportingDialogCustomization/Services/CustomReportStorageWebExtension.cs) implements storage operations:
 
 - `GetUrls` returns report paths from the `Reports` folder and predefined reports from [ReportsFactory.cs](AspNetCoreReportingDialogCustomization/PredefinedReports/ReportsFactory.cs).
 - `GetData` loads a report layout.
-- `SetData` saves a layout and creates a category folder when needed.
+- `SetData` saves a layout and creates a category folder when necessary.
 - `SetNewData` delegates to `SetData` and returns the saved report URL.
 
-Each folder in the `Reports` folder is a report category. The folder name is a category name.
+Each folder in the `Reports` folder is a report category. Folder name is a category name.
 
 ### Handle Dialog Customization Events
 
@@ -59,7 +59,7 @@ Assign handlers to [`CustomizeSaveAsDialog`](https://docs.devexpress.com/XtraRep
 
 These methods assign JavaScript functions as handlers of the client-side [`CustomizeSaveAsDialog`](https://docs.devexpress.com/XtraReports/js-ASPxClientReportDesigner?p=netframework#js_aspxclientreportdesigner_customizesaveasdialog) and [`CustomizeOpenDialog`](https://docs.devexpress.com/XtraReports/js-ASPxClientReportDesigner?p=netframework#js_aspxclientreportdesigner_customizeopendialog) events.
 
-Each handler sets popup properties and calls the `e.Customize` method to replace the dialog content. For example, the Open dialog handler contains these calls:
+Each handler sets popup properties and calls the `e.Customize` method to replace dialog content. For example, the Open dialog handler contains these calls:
 
 ```javascript
 e.Popup.width = 700;
@@ -72,7 +72,7 @@ Review the following file for the complete implementation of handlers and models
 
 ### Define Templates and Load Categories
 
-HTML templates in [Index.cshtml](AspNetCoreReportingDialogCustomization/Views/Home/Index.cshtml) configure DevExtreme editors to do the following:
+HTML templates in [Index.cshtml](AspNetCoreReportingDialogCustomization/Views/Home/Index.cshtml) configure DevExtreme editors to perform the following:
 
 - Accept a report name or search text ([dxTextBox](https://js.devexpress.com/Documentation/ApiReference/UI_Components/dxTextBox/)).
 - Select or create a category in the Save As dialog ([dxSelectBox](https://js.devexpress.com/Documentation/ApiReference/UI_Components/dxSelectBox/)).
@@ -96,7 +96,7 @@ The `updateCategories` function calls the client-side [ReportStorageWeb.getUrls]
 
 The group with an empty `key` contains reports without a category, including predefined reports.
 
-The dialog models use ordinary JavaScript properties, not Knockout observables. The templates retain `data-bind` attributes for internal rendering. Editor event handlers synchronize model values, and widget `option` calls refresh report lists and category choices.
+The dialog models use standard JavaScript properties, not Knockout observables. The templates retain `data-bind` attributes for internal rendering. Editor event handlers synchronize model values and widget `option` calls refresh report lists and category choices.
 
 ### Connect Dialog Actions
 
